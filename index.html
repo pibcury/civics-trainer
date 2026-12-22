@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Civics Trainer</title>
+<meta name="description" content="Practice the 100 U.S. civics test questions. Collect a stamp for each one you master.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Civics">
+<meta name="theme-color" content="#E7ECF2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#E7ECF2;--card:#fff;--ink:#16233B;--soft:#566379;--line:#CBD4E0;--accent:#1D4E9E;--on:#fff;--good:#1E7A4C;--goodbg:#E0F1E8;--bad:#B3332B;--badbg:#F9E5E3;--slot:#DAE1EA;
+--serif:ui-serif,"New York",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1724;--card:#1A2538;--ink:#EAF0F8;--soft:#A2AFC3;--line:#32415A;--accent:#8DB4F5;--on:#0F1724;--good:#74D0A0;--goodbg:#17382B;--bad:#F39A92;--badbg:#42211F;--slot:#1B273B}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 var(--sans);-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+#app{max-width:540px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 96px)}
+#app.full{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
+h1{font:600 30px/1.15 var(--serif);text-wrap:balance}
+h2{font:600 20px/1.25 var(--serif);margin:28px 0 10px}
+.soft{color:var(--soft)}.sm{font-size:15px}
+.num{font-variant-numeric:tabular-nums}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{max-width:540px;margin:auto;display:flex}
+nav button{flex:1;padding:10px 0 8px;font-size:13px;color:var(--soft);min-height:56px;font-weight:500}
+nav button svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--accent);font-weight:650}
+.btn{display:block;width:100%;min-height:54px;padding:14px 18px;border-radius:14px;background:var(--accent);color:var(--on);font-weight:650;text-align:center}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn+.btn{margin-top:10px}.btn:active{opacity:.8}
+.card{background:var(--card);border-radius:16px;padding:16px}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.bar{height:12px;border-radius:6px;background:var(--slot);overflow:hidden;display:flex}
+.bar i{display:block;background:var(--accent);transition:width .5s}.bar i.b{opacity:.4}
+/* stamps */
+.stamp{--r:4px;position:relative;background:#fff;padding:7px;aspect-ratio:4/5;display:block;width:100%;
+-webkit-mask:radial-gradient(circle at center,#0000 calc(var(--r) - .5px),#000 var(--r)) calc(var(--r)*-1.5) calc(var(--r)*-1.5)/calc(var(--r)*3) calc(var(--r)*3),linear-gradient(#000 0 0) center/calc(100% - var(--r)*2) calc(100% - var(--r)*2) no-repeat;
+mask:radial-gradient(circle at center,#0000 calc(var(--r) - .5px),#000 var(--r)) calc(var(--r)*-1.5) calc(var(--r)*-1.5)/calc(var(--r)*3) calc(var(--r)*3),linear-gradient(#000 0 0) center/calc(100% - var(--r)*2) calc(100% - var(--r)*2) no-repeat}
+.stamp .pic{position:absolute;inset:8px;overflow:hidden;background:#D5DEEA;display:grid;place-items:center;font-size:30px}
+.stamp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stamp b{position:absolute;left:12px;bottom:11px;font:700 17px/1 var(--serif);color:#fff;text-shadow:0 1px 3px #000c,0 0 1px #000}
+.album{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.slot{aspect-ratio:4/5;border:1.5px dashed var(--line);border-radius:3px;display:grid;place-items:center;font:600 18px var(--serif);color:var(--soft);width:100%;position:relative}
+.slot.prog{background:var(--slot);border-style:solid}
+.slot.tr{color:var(--bad);border-color:var(--bad)}
+.hero{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 16px}
+/* question */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.x{width:44px;height:44px;margin:-8px 0 -8px -10px;font-size:26px;line-height:1;color:var(--soft)}
+.q{font:600 27px/1.25 var(--serif);text-wrap:pretty;margin:6px 0 8px}
+.say{min-height:44px;padding:8px 14px 8px 0;color:var(--accent);font-weight:600;font-size:15px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:56px;margin-top:10px}
+.opt.good{background:var(--goodbg);border-color:var(--good);color:var(--good);font-weight:650}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt.dim{opacity:.45}
+.verdict{font:650 20px var(--serif);margin:22px 0 10px}.verdict.g{color:var(--good)}.verdict.b{color:var(--bad)}
+.photo{position:relative;aspect-ratio:3/2;background:var(--slot);display:grid;place-items:center;font-size:72px;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.contain img{object-fit:contain;background:#fff}
+.reveal{background:var(--card);border-radius:16px;overflow:hidden}
+.reveal .in{padding:16px}
+.ans{font:650 24px/1.25 var(--serif)}
+.reveal p{margin-top:12px}
+.trick{border-top:1px solid var(--line);padding-top:12px}
+.cap{font-size:13px;margin-top:12px!important}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 18px calc(env(safe-area-inset-bottom) + 12px);z-index:6}
+.foot>div{max-width:504px;margin:auto;display:flex;gap:10px}
+.foot .btn{margin:0}
+.btn.g{background:var(--good);color:var(--on)}.btn.b{background:var(--card);color:var(--bad);border:1.5px solid var(--bad)}
+.tally{display:flex;gap:5px}.tally i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line)}.tally i.g{background:var(--good);border-color:var(--good)}.tally i.b{background:var(--bad);border-color:var(--bad)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats .card strong{display:block;font:650 30px/1.1 var(--serif)}
+.list button{display:flex;gap:12px;width:100%;text-align:left;padding:13px 0;border-top:1px solid var(--line);min-height:48px}
+.list button:first-child{border-top:0}.list b{min-width:30px;font-family:var(--serif)}
+.days{display:flex;align-items:flex-end;gap:6px;height:110px}
+.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;color:var(--soft);height:100%;gap:4px}
+.days i{display:block;width:100%;max-width:26px;background:var(--accent);border-radius:4px 4px 0 0;min-height:3px}
+label{display:block;margin-top:14px;font-size:15px;color:var(--soft)}
+input{display:block;width:100%;margin-top:5px;padding:12px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:50px;-webkit-appearance:none;appearance:none}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15px}
+.big{font-size:0}.earned{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+@keyframes land{from{transform:scale(1.7) rotate(-9deg);opacity:0}to{transform:none;opacity:1}}
+.earned .stamp{animation:land .35s cubic-bezier(.2,.9,.3,1.2) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"><div>
+<button data-go="home"><svg viewBox="0 0 24 24"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3z"/><path d="M8 10h6M8 14h4"/></svg>Train</button>
+<button data-go="album"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>Stamps</button>
+<button data-go="score"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Score</button>
+</div></nav>
+<script src="questions.js"></script>
+<script src="images.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
