@@ -189,5 +189,6 @@ document.addEventListener("click",e=>{
   else if("cat"in d){filter=d.cat;album()}
   else if("reset"in d){if(Date.now()-armed<4000){S=fresh();save();go("home")}else{armed=Date.now();b.textContent="Tap again to erase everything"}}
 });
+loadImages(ALL,()=>{if(!R&&S.setup&&!nav.hidden)go(tab)});
 go("home");
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js");
